@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Paypal</title>
+  <meta name="viewport" content="width=380, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <div class="cart-container">
+    <header>
+      <a href="phone3.html" class="back-link">
+    <img src="https://img.icons8.com/?size=100&id=40217&format=png&color=000000" alt="Back" class="back-btn" /> </a>
+      <h1>Payment by card</h1>
+            <div style="width: 40px; height: 40px;"></div> 
+        </header>
+
+        <div class="cart-items payment-form-area">
+            <form>
+                <div class="paypal-branding">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal">
+                </div>
+
+                <h2 class="section-title paypal-title">Bank card details</h2>
+                <div class="form-group">
+                    <label for="card_number">Card number</label>
+                    <input type="text" id="card_number" placeholder="XXXX XXXX XXXX XXXX" maxlength="16" pattern="\d{16}" required>
+                </div>
+                
+                <div class="payment-card-row">
+                    <div class="form-group">
+                        <label for="expiry">Validity period (MM/YY)</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" pattern="\d{2}/\d{2}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV2 / CVC2</label>
+                        <input type="text" id="cvv" placeholder="XXX" maxlength="4" pattern="\d{3,4}" required>
+                    </div>
+                </div>
+
+                <h2 class="section-title paypal-title">Cardholder</h2>
+                <div class="form-group">
+                    <label for="card_name">First Name</label>
+                    <input type="text" id="card_name" placeholder="" required>
+                </div>
+                <div class="form-group">
+                    <label for="card_surname">Last Name</label>
+                    <input type="text" id="card_surname" placeholder="" required>
+                </div>
+            </form>
+        </div>
+        
+        <footer>
+            <a href="thank_you_page.html" class="checkout full-width-btn">
+            Pay $ 2649.60</a>
+        </footer>
+    </div>
+</body>
+</html>
