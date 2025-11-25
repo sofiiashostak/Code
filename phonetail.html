@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=380, initial-scale=1.0" />
+  <title>Shopping Cart — Tailwind</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@700&family=Poppins:400;600&display=swap" rel="stylesheet">
+
+  <script>
+    // Tailwind configuration (must appear BEFORE the CDN script)
+    window.tailwind = window.tailwind || {};
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2e1649',      // footer dark purple
+            accent: '#ff4200',       // orange used for badge / price / total
+            darktxt: '#210F33',      // quantity button border & text
+            green: '#00de81',
+            pale: '#fafafa',
+            backgray: '#F5F5F5',
+            cartblue: '#283d81'
+          },
+          fontFamily: {
+            mont: ['Montserrat', 'sans-serif'],
+            roboto: ['Roboto', 'sans-serif'],
+            pop: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- minimal reset so body uses Montserrat like original -->
+  <style>
+    html,body { height: 100%; }
+    body { font-family: theme('fontFamily.mont'); background: #fff; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- CART CONTAINER -->
+  <div class="cart-container min-h-screen flex flex-col mx-auto shadow-[0_0_15px_rgba(0,0,0,0.10)] overflow-hidden bg-white">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between px-5 py-4 bg-white"
+            style="height:68px;">
+      <!-- back button -->
+      <a href="#" class="back-link inline-flex items-center">
+        <button aria-label="Back"
+                class="bg-[var(--back,#F5F5F5)] bg-[color:var(--tw-empty,/*!*/ /*!*/)] rounded-[6px] w-[28px] h-[28px] p-[7px] box-border flex items-center justify-center transition-shadow"
+                style="background-color:#F5F5F5;">
+          <!-- use same icon URL as в оригіналі -->
+          <img src="https://img.icons8.com/?size=100&id=40217&format=png&color=000000" alt="Back" class="w-full h-full object-contain">
+        </button>
+      </a>
+
+      <h1 class="text-[20px] font-semibold text-[#222]">Shopping Cart</h1>
+
+      <div class="cart-icon-row relative bg-[var(--back,#F5F5F5)] rounded-[10px] w-[30px] h-[30px] flex items-center justify-start pl-[5px]">
+        <img src="https://img.icons8.com/?size=100&id=22167&format=png&color=000000"
+             alt="cart" class="w-[20px] h-[20px] object-contain">
+        <span class="cart-badge absolute top-1/2 right-[-14px] translate-y-[-50%] z-10 inline-flex items-center justify-center h-[20px] min-w-[20px] px-1 bg-[var(--accent,#FF4200)] text-white text-[12px] font-bold rounded-full border-2 border-white shadow-[0_1px_4px_rgba(0,0,0,0.08)]">
+          5
+        </span>
+      </div>
+    </header>
+
+    <!-- CART ITEMS -->
+    <main class="cart-items p-[10px_15px] flex-1 overflow-y-auto -webkit-overflow-scrolling-touch"
+          style="max-height:calc(100vh - 68px - 120px);">
+      <!-- ITEM 1 -->
+      <article class="item flex items-center justify-between bg-[#fafafa] p-[10px] rounded-[14px] mb-[10px]">
+        <img src="C:\Users\Sofia\Desktop\Code\camera2.jpg" alt="Video Camera" class="w-[70px] h-[70px] object-contain">
+
+        <div class="details flex-1 ml-[20px] text-left">
+          <h2 class="text-[16px] font-semibold mb-[4px]">Video Camera</h2>
+          <p class="text-[10px] text-[#9c9c9f] mb-[8px]">Code #267890</p>
+          <div class="price inline-flex items-center justify-center text-[16px] font-bold text-[var(--accent,#FF4200)] border-2 border-[var(--accent,#FF4200)] px-[12px] py-[5px] rounded-[15px] bg-white">
+            $ 849.90
+          </div>
+        </div>
+
+        <div class="quantity flex items-center gap-[10px] bg-[#fafafa] px-[8px] py-[6px] rounded-[14px] ml-3">
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="decrease">−</button>
+          <span class="quantity-value font-roboto text-[16px] font-bold text-[#210F33] w-[25px] text-center">1</span>
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="increase">+</button>
+        </div>
+      </article>
+
+      <!-- ITEM 2 -->
+      <article class="item flex items-center justify-between bg-[#fafafa] p-[10px] rounded-[14px] mb-[10px]">
+        <img src="C:\Users\Sofia\Desktop\Code\walkman.jpg" alt="Walkman" class="w-[70px] h-[70px] object-contain">
+        <div class="details flex-1 ml-[20px] text-left">
+          <h2 class="text-[16px] font-semibold mb-[4px]">Walkman</h2>
+          <p class="text-[10px] text-[#9c9c9f] mb-[8px]">Code #367381</p>
+          <div class="price inline-flex items-center justify-center text-[16px] font-bold text-[var(--accent,#FF4200)] border-2 border-[var(--accent,#FF4200)] px-[12px] py-[5px] rounded-[15px] bg-white">
+            $ 249.90
+          </div>
+        </div>
+
+        <div class="quantity flex items-center gap-[10px] bg-[#fafafa] px-[8px] py-[6px] rounded-[14px] ml-3">
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="decrease">−</button>
+          <span class="quantity-value font-roboto text-[16px] font-bold text-[#210F33] w-[25px] text-center">2</span>
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="increase">+</button>
+        </div>
+      </article>
+
+      <!-- ITEM 3 -->
+      <article class="item flex items-center justify-between bg-[#fafafa] p-[10px] rounded-[14px] mb-[10px]">
+        <img src="C:\Users\Sofia\Desktop\Code\turntable1.jpg" alt="Turntable" class="w-[70px] h-[70px] object-contain">
+        <div class="details flex-1 ml-[20px] text-left">
+          <h2 class="text-[16px] font-semibold mb-[4px]">Turntable</h2>
+          <p class="text-[10px] text-[#9c9c9f] mb-[8px]">Code #589001</p>
+          <div class="price inline-flex items-center justify-center text-[16px] font-bold text-[var(--accent,#FF4200)] border-2 border-[var(--accent,#FF4200)] px-[12px] py-[5px] rounded-[15px] bg-white">
+            $ 1449.90
+          </div>
+        </div>
+
+        <div class="quantity flex items-center gap-[10px] bg-[#fafafa] px-[8px] py-[6px] rounded-[14px] ml-3">
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="decrease">−</button>
+          <span class="quantity-value font-roboto text-[16px] font-bold text-[#210F33] w-[25px] text-center">4</span>
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="increase">+</button>
+        </div>
+      </article>
+
+      <!-- ITEM 4 -->
+      <article class="item flex items-center justify-between bg-[#fafafa] p-[10px] rounded-[14px] mb-[10px]">
+        <img src="C:\Users\Sofia\Desktop\Code\pager.jpg" alt="Pager" class="w-[70px] h-[70px] object-contain">
+        <div class="details flex-1 ml-[20px] text-left">
+          <h2 class="text-[16px] font-semibold mb-[4px]">Pager</h2>
+          <p class="text-[10px] text-[#9c9c9f] mb-[8px]">Code #557190</p>
+          <div class="price inline-flex items-center justify-center text-[16px] font-bold text-[var(--accent,#FF4200)] border-2 border-[var(--accent,#FF4200)] px-[12px] py-[5px] rounded-[15px] bg-white">
+            $ 99.90
+          </div>
+        </div>
+
+        <div class="quantity flex items-center gap-[10px] bg-[#fafafa] px-[8px] py-[6px] rounded-[14px] ml-3">
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="decrease">−</button>
+          <span class="quantity-value font-roboto text-[16px] font-bold text-[#210F33] w-[25px] text-center">2</span>
+          <button class="quantity-btn w-[30px] h-[30px] border-2 border-[#210F33] rounded-full box-border flex items-center justify-center text-[20px] leading-none text-[#210F33] active:scale-[0.9] hover:border-[#4b306b]" aria-label="increase">+</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="cart-footer bg-[var(--primary,#2e1649)] text-white sticky bottom-0 z-50 shadow-[0_-6px_20px_rgba(46,22,73,0.06)] px-6 py-6">
+      <div class="voucher-container flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-3">
+        <input type="text" maxlength="15" pattern="[0-9]*" placeholder="VOUCHER CODE"
+               class="voucher w-full sm:w-1/2 h-[55px] text-[14px] font-semibold uppercase placeholder:text-[rgba(255,255,255,0.5)] bg-transparent border-2 border-white rounded-[10px] px-3 box-border outline-none text-[rgba(255,255,255,0.85)]"
+               style="color: rgba(255,255,255,0.85);">
+        <div class="total w-full sm:w-1/2 h-[55px] bg-[var(--accent,#FF4200)] rounded-[10px] flex items-center justify-center font-semibold text-[14px]">
+          TOTAL : $ 2649.60
+        </div>
+      </div>
+
+      <button class="checkout w-full h-[58px] bg-[var(--green,#00de81)] hover:bg-[#00a847] rounded-[10px] text-white font-semibold text-[16px] mb-3 flex items-center justify-center cursor-pointer">
+        Checkout
+      </button>
+
+      <a href="paypaltail.html" class="paypal w-full h-[58px] bg-white text-[var(--cartblue,#283d81)] rounded-[10px] flex items-center justify-center gap-3 font-bold no-underline">
+        Checkout with
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-[18px]">
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- SMALL RESPONSIVENESS TWEAKS:
+       Tailwind handles most. Below small inline style adjusts font-size and small spacing to match original @media (max-width:420px)
+  -->
+  <style>
+    @media (max-width:420px) {
+      header h1 { font-size: 16px; }
+      .details h2 { font-size: 14px; }
+      .details p { font-size: 8px; }
+      .price { font-size: 14px !important; }
+      .quantity-btn { width:26px; height:26px; font-size:18px; }
+      .quantity-value { font-size:14px; width:20px; }
+      .voucher, .total { height:49px; font-size:14px; }
+      .checkout, .paypal { height:58px; font-size:16px; }
+      .cart-container { min-height:100vh; box-shadow:none; }
+    }
+  </style>
+
+</body>
+</html>
